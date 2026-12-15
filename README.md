@@ -1,5 +1,18 @@
 # 基金研究工作台
 
+## 选择研究入口
+
+首次使用先按下方 Windows 安装步骤生成 data/demo。在本仓根目录用已安装的 Python 运行 `python -m quant_fund.cli validate --dataset data/demo`。默认样本的校验结果为 7 只基金、5207 条观测，classification 为 synthetic。核对后再选择工作方式。
+
+|用途|如何操作|可以核对的结果|
+|---|---|---|
+|单只基金探索|本仓 Streamlit 应用或 research 命令|研究时点可见的净值和基金指标|
+|组合模拟|Studio 的 fund-fof 模板或 run 命令|预检、申赎、持仓、净值和 verify-run 核验|
+|外部确认核对|Studio 基金对账、reconcile-observations 或 reconcile-batches|外部确认和到账差异，只读核对|
+|其他平台展示|读取[平台快照](docs/INTEGRATION.md)|展示已导出的研究结果|
+
+**Quant Studio**　在设置中指定工作区根目录和 quant-fund 的独立 Python 3.12。QUANT_FUND_DATASET 指向包含 dataset.json、funds.json、nav.csv、calendar.csv 和 distributions.csv 的目录。Studio 直接调用本仓命令，无需预先启动 Streamlit。合成样本只验证流程。
+
 外层 FOF 费用研究：原生账本支持可选管理费、托管费、可用现金利息、高水位业绩报酬，以及应付费用和支付日；CLI、HTML、CSV 与 `verify-run` 重放共用同一口径。详见 [FOF 经济模型](docs/FOF_ECONOMICS.md)。
 
 [冻结筛选研究 API](docs/SELECTION.md)提供原净值频率的风格样本外评估、保留缺失基金的
