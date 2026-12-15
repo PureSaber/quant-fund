@@ -20,3 +20,9 @@ python -m ruff check src tests app.py
 python -m ruff format --check src tests app.py
 python -m pytest -q
 ```
+
+## Studio 与对账
+
+- Studio 组合模板执行 preflight、run、verify-run。涉及导出字段时同时核对 docs/INTEGRATION.md 及报表中的计费和现金口径。
+- 外部凭证在只读对账入口使用，示例仅用合成或脱敏资料。核对单批和分批确认、赎回到账时间及差异标记。
+- 定向测试用 python -m pytest -q tests/test_observations.py tests/test_ledger_reconciliation.py tests/test_fof_economics.py。
